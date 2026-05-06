@@ -1,0 +1,70 @@
+clear; clc;
+
+params = config3();
+
+satList = [5 10 15 20];
+
+handoverRate = zeros(size(satList));
+vlcUsage = zeros(size(satList));
+rfUsage = zeros(size(satList));
+
+throughput = zeros(size(satList));
+delay = zeros(size(satList));
+PDR = zeros(size(satList));
+PLR = zeros(size(satList));
+availability = zeros(size(satList));
+
+for i = 1:length(satList)
+    
+    params.numSatellites = satList(i);
+    
+    results = simulate_network(params);
+    
+    throughput(i) = results.throughput;
+    delay(i) = results.avgDelay * 1000;
+    PDR(i) = results.PDR;
+    PLR(i) = results.PLR;
+    availability(i) = results.availability;
+    
+    handoverRate(i) = results.handoverRate;
+vlcUsage(i) = results.vlcUsage;
+rfUsage(i) = results.rfUsage;
+
+end
+
+%% Plots
+
+figure;
+plot(satList, throughput, '-o');
+xlabel('Number of Satellites');
+ylabel('Throughput (bps)');
+title('Satellites vs Throughput');
+grid on;
+
+figure;
+plot(satList, delay, '-o');
+xlabel('Number of Satellites');
+ylabel('Delay (ms)');
+title('Satellites vs Delay');
+grid on;
+
+figure;
+plot(satList, PDR, '-o');
+xlabel('Number of Satellites');
+ylabel('PDR');
+title('Satellites vs Packet Delivery Ratio');
+grid on;
+
+figure;
+plot(satList, PLR, '-o');
+xlabel('Number of Satellites');
+ylabel('PLR');
+title('Satellites vs Packet Loss Ratio');
+grid on;
+
+figure;
+plot(satList, availability, '-o');
+xlabel('Number of Satellites');
+ylabel('Availability');
+title('Satellites vs Link Availability');
+grid on;

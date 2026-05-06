@@ -1,0 +1,37 @@
+Setup
+1.Download or copy all project files into one folder
+2.Open MATLAB
+3.Set this folder as the current working directory
+
+Run All Experiments
+
+Run the main script: main3
+
+
+This will automatically: Run RF-only, VLC-only, and Hybrid simulations
+Compute all performance metrics
+Display results in the MATLAB command window
+
+
+Run Individual Experiments (Optional)
+
+Run each mode separately: Paste in Command Window
+
+params = config3();
+
+RF = simulate_network(params,1); % RF-only
+VLC = simulate_network(params,2); % VLC-only
+HY = simulate_network(params,3); % Hybrid
+
+
+
+ 
+GENERATE FIGURES : Run the plotting scripts one by one
+ 
+compare_bar_graphs
+Delay_Decomposition
+Throughput_vs_Offered_Load
+Throughput_vs_SNR
+overflow_vs_load
+
+ 

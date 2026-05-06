@@ -1,0 +1,44 @@
+function params = config2()
+
+params.numSatellites = 10;
+params.numClients = 100;
+
+params.simTime = 200;
+params.timeStep = 1;
+
+% Packet parameters
+params.packetRate = 2;        % packets per time step
+params.packetSize = 1000;     % bits
+params.maxQueue = 10;         % buffer size
+
+% Physical parameters
+params.earthRadius = 6371e3;
+params.altitude = 1000e3;
+params.c = 3e8;
+params.mu = 3.986e14;
+
+% ===============================
+% RF PARAMETERS (FINAL TUNED)
+% ===============================
+
+params.frequency = 2e9;
+
+params.txPower = 200;      % ↓ from 1000
+params.txGain = 15;        % ↓ from 30
+params.rxGain = 15;
+
+params.bandwidth = 1e6;
+params.temperature = 290;
+params.k = 1.38e-23;
+
+params.snrThreshold = 8;   % ↑ threshold
+
+% ===============================
+% VLC PARAMETERS
+% ===============================
+
+params.vlcPower = 5;           % optical power
+params.vlcThreshold = -14;     % dB threshold
+
+params.vlcFOV = 60;            % degrees field of view
+params.blockageProb = 0.3;     % 30% chance of blockage
